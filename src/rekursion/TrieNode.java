@@ -1,6 +1,7 @@
 package rekursion;
 
 import java.util.Map;
+import java.util.TreeMap;
 
 public class TrieNode {
     
@@ -26,7 +27,25 @@ public class TrieNode {
         }
     }
     public int getPrefixCount(final String prefix) {
-        
+        if (prefix.isEmpty()) 
+            return prefixCount;
+        else {
+            final Character currentChar = prefix.charAt(0);
+            final TrieNode trieNode = successors.get(currentChar);
+            if (trieNode == null)
+                return 0;
+            return trieNode.getPrefixCount(prefix.substring(1));
+        }
     }
-
+    public int getWordCount(final String word) {
+        if (word.isEmpty())
+            return wordCount;
+        else {
+            final Character currentChar = word.charAt(0);
+            final TrieNode trieNode = successors.get(currentChar);
+            if (trieNode == null)
+                return 0;
+            return trieNode.getWordCount(word.substring(1));
+        }
+    }
 }
